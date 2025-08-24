@@ -1,0 +1,35 @@
+[package]
+name = "esp-hal-hid-example"
+version = "0.1.0"
+authors = ["mfakane <509998+mfakane@users.noreply.github.com>"]
+edition = "2024"
+
+[[bin]]
+name = "esp-hal-hid-example"
+harness = false # do not use the built in cargo test harness -> resolve rust-analyzer errors
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true    # Symbols are nice and they don't increase the size on Flash
+opt-level = "z"
+
+[dependencies]
+anyhow = { version = "1.0.99", default-features = false }
+critical-section = "1.2.0"
+esp-alloc = "0.8.0"
+esp-backtrace = { version = "0.17.0", features = ["esp32s3", "panic-handler", "println"] }
+esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32s3"] }
+esp-hal = { version = "1.0.0-rc.0", features = ["esp32s3", "log-04", "unstable"] }
+esp-hal-smartled = { version = "0.16.0", features = ["esp32s3"] }
+esp-println = { version = "0.15.0", features = ["esp32s3", "log-04"] }
+log = { version = "0.4", default-features = false }
+smart-leds = "0.4.0"
+usb-device = { version = "0.3.2", features = ["log"] }
+usbd-hid = "0.8.2"
+
+[patch.crates-io]
+esp-hal = { git = "https://github.com/esp-rs/esp-hal.git", tag = "esp-hal-v1.0.0-rc.0" }
+esp-bootloader-esp-idf = { git = "https://github.com/esp-rs/esp-hal.git", tag = "esp-hal-v1.0.0-rc.0" }
+esp-hal-smartled = { git = "https://github.com/esp-rs/esp-hal-community.git", rev = "444bd6b57dff8eac2f9de5288d8fba67d6468119" }

@@ -1,0 +1,15 @@
+[build]
+target = "xtensa-esp32s3-none-elf"
+rustflags = [
+  "-C", "link-arg=-Tlinkall.x",
+  "-C", "link-arg=-nostartfiles",
+]
+
+[target.'cfg(any(target_arch = "riscv32", target_arch = "xtensa"))']
+runner = "espflash flash --monitor"
+
+[unstable]
+build-std = ["alloc", "core"]
+
+[env]
+ESP_LOG="INFO"
